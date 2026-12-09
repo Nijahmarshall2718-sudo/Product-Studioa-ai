@@ -1,1 +1,281 @@
+<!DOCTYPE html>
 
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Product Studio AI</title>
+
+<style>
+
+body {
+
+  margin: 0;
+
+  padding: 30px 16px;
+
+  font-family: Arial, sans-serif;
+
+  background: #f5f3fb;
+
+  color: #24213a;
+
+}
+
+main { max-width: 650px; margin: auto; }
+
+header {
+
+  background: #211d39;
+
+  color: white;
+
+  padding: 30px;
+
+  border-radius: 18px;
+
+}
+
+.card {
+
+  background: white;
+
+  padding: 24px;
+
+  border-radius: 16px;
+
+  margin-top: 20px;
+
+}
+
+label {
+
+  display: block;
+
+  font-weight: bold;
+
+  margin: 16px 0 8px;
+
+}
+
+input, select {
+
+  width: 100%;
+
+  padding: 13px;
+
+  border: 1px solid #ddd;
+
+  border-radius: 9px;
+
+  font-size: 16px;
+
+  box-sizing: border-box;
+
+}
+
+button {
+
+  width: 100%;
+
+  padding: 15px;
+
+  margin-top: 18px;
+
+  border: 0;
+
+  border-radius: 9px;
+
+  background: #7056cf;
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: bold;
+
+}
+
+#result { display: none; }
+
+.output {
+
+  background: #f5f3fb;
+
+  padding: 15px;
+
+  border-radius: 10px;
+
+  white-space: pre-wrap;
+
+  line-height: 1.6;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+<header>
+
+<h1>✨ Product Studio AI</h1>
+
+<p>Turn your ideas into digital products.</p>
+
+</header>
+
+<section class="card">
+
+<h2>Build your product idea</h2>
+
+<form id="builder">
+
+<label>What are you interested in?</label>
+
+<input id="interest" required placeholder="Example: fitness, budgeting, business">
+
+<label>Who is your audience?</label>
+
+<select id="audience">
+
+<option>Beginners</option>
+
+<option>Students</option>
+
+<option>Small business owners</option>
+
+<option>Busy professionals</option>
+
+<option>Anyone interested in this topic</option>
+
+</select>
+
+<label>What would you like to create?</label>
+
+<select id="format">
+
+<option>Digital planner</option>
+
+<option>Downloadable guide</option>
+
+<option>Spreadsheet or tracker</option>
+
+<option>Educational workbook</option>
+
+<option>Template pack</option>
+
+</select>
+
+<button type="submit">Generate my product idea ✨</button>
+
+</form>
+
+</section>
+
+<section class="card" id="result">
+
+<h2>Your product concept</h2>
+
+<div class="output" id="concept"></div>
+
+<button type="button" id="copy">Copy AI creation prompt</button>
+
+<p id="status">Paste the copied prompt into ChatGPT.</p>
+
+</section>
+
+</main>
+
+<script>
+
+let promptText = "";
+
+document.getElementById("builder").addEventListener("submit", function(e) {
+
+e.preventDefault();
+
+const interest = document.getElementById("interest").value.trim();
+
+const audience = document.getElementById("audience").value;
+
+const format = document.getElementById("format").value;
+
+if (!interest) return;
+
+const name = interest + " Starter Kit";
+
+promptText = `Act as a digital product business coach.
+
+Help me create this product:
+
+Topic: ${interest}
+
+Audience: ${audience}
+
+Format: ${format}
+
+Name: ${name}
+
+Create:
+
+1. Product concept
+
+2. Problem it solves
+
+3. Product outline
+
+4. Features
+
+5. Launch checklist
+
+6. Marketing ideas
+
+7. Ways to test customer demand.
+
+Do not promise guaranteed income.`;
+
+document.getElementById("concept").textContent =
+
+"PRODUCT: " + name +
+
+"\n\nAUDIENCE: " + audience +
+
+"\n\nFORMAT: " + format +
+
+"\n\nTOPIC: " + interest +
+
+"\n\nYour product brief is ready!";
+
+document.getElementById("result").style.display = "block";
+
+});
+
+document.getElementById("copy").addEventListener("click", async function() {
+
+try {
+
+await navigator.clipboard.writeText(promptText);
+
+document.getElementById("status").textContent = "Copied! Paste into ChatGPT.";
+
+} catch {
+
+document.getElementById("status").textContent = "Please select and copy the prompt manually.";
+
+}
+
+});
+
+</script>
+
+</body>
+
+</html>
