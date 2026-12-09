@@ -1,6 +1,6 @@
 
 
-# ✨ Product Studio AI
+# ✨ Launch Lab AI
 
 ### Turn your ideas into digital products.
 
