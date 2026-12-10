@@ -4,227 +4,441 @@
 
 <head>
 
-  <meta charset="UTF-8">
+<meta charset="UTF-8">
 
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>LaunchLab.ai</title>
+<title>LaunchLab.ai | Build Your Next Big Idea</title>
 
-  <style>
+<style>
 
-    body {
+* { box-sizing: border-box; }
 
-      margin: 0;
+body {
 
-      padding: 30px 16px;
+  margin: 0;
 
-      font-family: Arial, sans-serif;
+  font-family: Arial, sans-serif;
 
-      background: #f5f3fb;
+  background: #100b20;
 
-      color: #24213a;
+  color: #fff;
 
-    }
+  line-height: 1.6;
 
-    main {
+}
 
-      max-width: 650px;
+nav {
 
-      margin: auto;
+  max-width: 1100px;
 
-    }
+  margin: auto;
 
-    header {
+  padding: 24px;
 
-      background: #211d39;
+  display: flex;
 
-      color: white;
+  justify-content: space-between;
 
-      padding: 30px;
+  align-items: center;
 
-      border-radius: 18px;
+}
 
-    }
+.logo {
 
-    .card {
+  font-size: 23px;
 
-      background: white;
+  font-weight: bold;
 
-      padding: 24px;
+  color: #fff;
 
-      border-radius: 16px;
+}
 
-      margin-top: 20px;
+.logo span { color: #a78bfa; }
 
-    }
+.nav-tag {
 
-    label {
+  color: #c4b5fd;
 
-      display: block;
+  font-size: 12px;
 
-      font-weight: bold;
+  letter-spacing: 2px;
 
-      margin: 16px 0 8px;
+}
 
-    }
+.hero {
 
-    input, select {
+  text-align: center;
 
-      width: 100%;
+  padding: 65px 20px 45px;
 
-      padding: 13px;
+  background: radial-gradient(ellipse at top, #35205f, #100b20 70%);
 
-      border: 1px solid #ddd;
+}
 
-      border-radius: 9px;
+.eyebrow {
 
-      font-size: 16px;
+  color: #c4b5fd;
 
-      box-sizing: border-box;
+  font-size: 12px;
 
-    }
+  letter-spacing: 3px;
 
-    button {
+  font-weight: bold;
 
-      width: 100%;
+}
 
-      padding: 15px;
+h1 {
 
-      margin-top: 18px;
+  font-size: clamp(36px, 8vw, 64px);
 
-      border: 0;
+  line-height: 1.1;
 
-      border-radius: 9px;
+  margin: 20px auto;
 
-      background: #7056cf;
+  max-width: 800px;
 
-      color: white;
+}
 
-      font-size: 16px;
+.gradient {
 
-      font-weight: bold;
+  background: linear-gradient(90deg, #c4b5fd, #8b5cf6);
 
-      cursor: pointer;
+  -webkit-background-clip: text;
 
-    }
+  color: transparent;
 
-    #result {
+}
 
-      display: none;
+.hero p {
 
-    }
+  max-width: 580px;
 
-    .output {
+  margin: 0 auto;
 
-      background: #f5f3fb;
+  color: #c4b5d9;
 
-      padding: 15px;
+  font-size: 17px;
 
-      border-radius: 10px;
+}
 
-      white-space: pre-wrap;
+main {
 
-      line-height: 1.6;
+  max-width: 760px;
 
-    }
+  margin: 0 auto;
 
-  </style>
+  padding: 20px;
+
+}
+
+.card {
+
+  background: #1c1530;
+
+  border: 1px solid #49336b;
+
+  border-radius: 20px;
+
+  padding: 28px;
+
+  margin: 20px 0;
+
+  box-shadow: 0 15px 45px rgba(0,0,0,.2);
+
+}
+
+.card h2 { margin-top: 0; }
+
+label {
+
+  display: block;
+
+  margin: 18px 0 8px;
+
+  font-weight: bold;
+
+  color: #e9ddff;
+
+}
+
+input, select {
+
+  width: 100%;
+
+  padding: 15px;
+
+  border: 1px solid #594477;
+
+  border-radius: 10px;
+
+  background: #120d20;
+
+  color: white;
+
+  font-size: 16px;
+
+}
+
+button {
+
+  width: 100%;
+
+  padding: 16px;
+
+  margin-top: 22px;
+
+  border: none;
+
+  border-radius: 11px;
+
+  background: linear-gradient(90deg, #7c3aed, #a855f7);
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+}
+
+button:hover { opacity: .9; }
+
+#result { display: none; }
+
+.output {
+
+  background: #120d20;
+
+  border: 1px solid #49336b;
+
+  padding: 18px;
+
+  border-radius: 12px;
+
+  white-space: pre-wrap;
+
+  line-height: 1.8;
+
+  color: #e9ddff;
+
+}
+
+.steps {
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 14px;
+
+}
+
+.step {
+
+  background: #211837;
+
+  border: 1px solid #49336b;
+
+  border-radius: 14px;
+
+  padding: 18px;
+
+}
+
+.step strong {
+
+  display: block;
+
+  color: #c4b5fd;
+
+  margin-bottom: 8px;
+
+}
+
+.step p {
+
+  color: #c4b5d9;
+
+  font-size: 14px;
+
+  margin-bottom: 0;
+
+}
+
+footer {
+
+  text-align: center;
+
+  color: #9b8db3;
+
+  padding: 35px 20px;
+
+  font-size: 13px;
+
+}
+
+@media(max-width: 600px) {
+
+  .steps { grid-template-columns: 1fr; }
+
+  .card { padding: 21px; }
+
+  .hero { padding-top: 45px; }
+
+}
+
+</style>
 
 </head>
 
 <body>
 
-  <main>
+<nav>
 
-    <header>
+  <div class="logo">🚀 LaunchLab<span>.ai</span></div>
 
-      <h1>🚀 LaunchLab.ai</h1>
+  <div class="nav-tag">IDEAS INTO PRODUCTS</div>
 
-      <p>Turn your ideas into digital products.</p>
+</nav>
 
-    </header>
+<section class="hero">
 
-    <section class="card">
+  <div class="eyebrow">YOUR IDEA. YOUR NEXT PROJECT.</div>
 
-      <h2>Build your product idea</h2>
+  <h1>Your next big idea <span class="gradient">starts here.</span></h1>
 
-      <form id="builder">
+  <p>Turn your interests into digital product concepts, creative plans, and new opportunities with LaunchLab.ai.</p>
 
-        <label for="interest">What are you interested in?</label>
+</section>
 
-        <input id="interest" required placeholder="Example: fitness, budgeting, business">
+<main>
 
-        <label for="audience">Who is your audience?</label>
+<section class="card">
 
-        <select id="audience">
+  <h2>✨ Build something amazing</h2>
 
-          <option>Beginners</option>
+  <p style="color:#b9aaca">Tell us what interests you. We'll help shape it into a digital product idea.</p>
 
-          <option>Students</option>
+  <form id="builder">
 
-          <option>Small business owners</option>
+    <label for="interest">What are you interested in?</label>
 
-          <option>Busy professionals</option>
+    <input id="interest" required placeholder="Example: fitness, budgeting, business">
 
-          <option>Anyone interested in this topic</option>
+    <label for="audience">Who is your audience?</label>
 
-        </select>
+    <select id="audience">
 
-        <label for="format">What would you like to create?</label>
+      <option>Beginners</option>
 
-        <select id="format">
+      <option>Students</option>
 
-          <option>Digital planner</option>
+      <option>Small business owners</option>
 
-          <option>Downloadable guide</option>
+      <option>Busy professionals</option>
 
-          <option>Spreadsheet or tracker</option>
+      <option>Anyone interested in this topic</option>
 
-          <option>Educational workbook</option>
+    </select>
 
-          <option>Template pack</option>
+    <label for="format">What would you like to create?</label>
 
-        </select>
+    <select id="format">
 
-        <button type="submit">Generate my product idea ✨</button>
+      <option>Digital planner</option>
 
-      </form>
+      <option>Downloadable guide</option>
 
-    </section>
+      <option>Spreadsheet or tracker</option>
 
-    <section class="card" id="result">
+      <option>Educational workbook</option>
 
-      <h2>Your product concept</h2>
+      <option>Template pack</option>
 
-      <div class="output" id="concept"></div>
+    </select>
 
-      <button type="button" id="copy">Copy AI creation prompt</button>
+    <button type="submit">Generate my product idea ✨</button>
 
-      <p id="status">Paste the copied prompt into ChatGPT.</p>
+  </form>
 
-    </section>
+</section>
 
-  </main>
+<section class="card" id="result">
 
-  <script>
+  <h2>Your product concept</h2>
 
-    let promptText = "";
+  <div class="output" id="concept"></div>
 
-    document.getElementById("builder").addEventListener("submit", function(e) {
+  <button type="button" id="copy">Copy AI creation prompt</button>
 
-      e.preventDefault();
+  <p id="status" style="color:#c4b5fd">Paste the copied prompt into ChatGPT.</p>
 
-      const interest = document.getElementById("interest").value.trim();
+</section>
 
-      const audience = document.getElementById("audience").value;
+<section class="card">
 
-      const format = document.getElementById("format").value;
+  <h2>How LaunchLab works</h2>
 
-      if (!interest) return;
+  <div class="steps">
 
-      const name = interest + " Starter Kit";
+    <div class="step">
 
-      promptText = `Act as a digital product business coach.
+      <strong>01. Explore</strong>
+
+      <p>Choose a topic or interest you want to build around.</p>
+
+    </div>
+
+    <div class="step">
+
+      <strong>02. Create</strong>
+
+      <p>Generate a product concept and creation prompt.</p>
+
+    </div>
+
+    <div class="step">
+
+      <strong>03. Launch</strong>
+
+      <p>Develop your idea and test whether people want it.</p>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+
+  © 2026 LaunchLab.ai · Built for creative ideas.
+
+</footer>
+
+<script>
+
+let promptText = "";
+
+document.getElementById("builder").addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  const interest = document.getElementById("interest").value.trim();
+
+  const audience = document.getElementById("audience").value;
+
+  const format = document.getElementById("format").value;
+
+  if (!interest) return;
+
+  const name = interest + " Starter Kit";
+
+  promptText = `Act as a digital product business coach.
 
 Help me create this product:
 
@@ -254,43 +468,45 @@ Create:
 
 Do not promise guaranteed income.`;
 
-      document.getElementById("concept").textContent =
+  document.getElementById("concept").textContent =
 
-        "PRODUCT: " + name +
+    "PRODUCT: " + name +
 
-        "\n\nAUDIENCE: " + audience +
+    "\n\nAUDIENCE: " + audience +
 
-        "\n\nFORMAT: " + format +
+    "\n\nFORMAT: " + format +
 
-        "\n\nTOPIC: " + interest +
+    "\n\nTOPIC: " + interest +
 
-        "\n\nYour product brief is ready!";
+    "\n\nYour product brief is ready!";
 
-      document.getElementById("result").style.display = "block";
+  document.getElementById("result").style.display = "block";
 
-    });
+  document.getElementById("result").scrollIntoView({behavior:"smooth"});
 
-    document.getElementById("copy").addEventListener("click", async function() {
+});
 
-      try {
+document.getElementById("copy").addEventListener("click", async function() {
 
-        await navigator.clipboard.writeText(promptText);
+  try {
 
-        document.getElementById("status").textContent =
+    await navigator.clipboard.writeText(promptText);
 
-          "Copied! Paste into ChatGPT.";
+    document.getElementById("status").textContent =
 
-      } catch {
+      "Copied! Paste into ChatGPT.";
 
-        document.getElementById("status").textContent =
+  } catch {
 
-          "Please select and copy the prompt manually.";
+    document.getElementById("status").textContent =
 
-      }
+      "Please select and copy the prompt manually.";
 
-    });
+  }
 
-  </script>
+});
+
+</script>
 
 </body>
 
